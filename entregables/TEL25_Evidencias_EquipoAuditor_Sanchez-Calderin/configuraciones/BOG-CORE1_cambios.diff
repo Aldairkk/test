@@ -59,7 +59,42 @@
   channel-group 1 mode active
  !
  interface FastEthernet0/9
-@@ -302,11 +312,21 @@
+@@ -285,9 +295,32 @@
+  standby 270 ip 100.194.100.1
+  standby 270 preempt
+ !
++router ospf 10
++ router-id 4.4.4.4
++ log-adjacency-changes
++ passive-interface Vlan100
++ passive-interface Vlan110
++ passive-interface Vlan120
++ passive-interface Vlan130
++ passive-interface Vlan140
++ passive-interface Vlan150
++ passive-interface Vlan160
++ passive-interface Vlan170
++ passive-interface Vlan180
++ passive-interface Vlan190
++ passive-interface Vlan200
++ passive-interface Vlan210
++ passive-interface Vlan220
++ passive-interface Vlan230
++ passive-interface Vlan240
++ passive-interface Vlan250
++ passive-interface Vlan260
++ passive-interface Vlan270
++ network 100.194.0.0 0.0.127.255 area 0
++ network 100.194.254.0 0.0.0.255 area 0
++ network 10.10.10.0 0.0.0.3 area 0
++!
+ ip classless
+-ip route 114.31.0.0 255.255.0.0 10.10.10.1 
+-ip route 114.31.0.0 255.255.0.0 100.194.254.2 10
+ !
+ ip flow-export version 9
+ !
+@@ -302,11 +335,21 @@
  logging trap debugging
  logging 100.194.16.12
  !
@@ -82,7 +117,7 @@
  !
  line aux 0
  !
-@@ -314,12 +334,14 @@
+@@ -314,12 +357,14 @@
   exec-timeout 5 0
   password 7 0822455D0A16
   logging synchronous

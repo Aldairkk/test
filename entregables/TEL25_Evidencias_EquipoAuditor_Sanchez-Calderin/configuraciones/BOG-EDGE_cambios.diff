@@ -13,7 +13,59 @@
  ip host SYSLOG-BOG 100.194.16.12 
  !
  !
-@@ -100,11 +104,21 @@
+@@ -27,6 +31,29 @@
+ !
+ !
+ license udi pid CISCO2911/K9 sn FTX1524A6M9-
++license boot module c2900 technology-package securityk9
++!
++crypto isakmp policy 10
++ encr aes 256
++ authentication pre-share
++ group 5
++!
++crypto isakmp key vpnBAQBOG2026 address 172.16.0.1
++crypto isakmp key vpnBAQBOG2026 address 172.16.0.5
++!
++crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
++!
++crypto map VPN-MAP 10 ipsec-isakmp 
++ description VPN BOG-BAQ ULTIMO RECURSO (PRINCIPAL)
++ set peer 172.16.0.1
++ set transform-set VPN-SET 
++ match address 130
++crypto map VPN-MAP-BK 10 ipsec-isakmp 
++ description VPN BOG-BAQ ULTIMO RECURSO (RESPALDO)
++ set peer 172.16.0.5
++ set transform-set VPN-SET 
++ match address 130
++!
+ !
+ !
+ !
+@@ -63,12 +90,14 @@
+  duplex auto
+  speed auto
+  ipv6 address 2001:DB8:FFFF:12::2/64
++ crypto map VPN-MAP
+ !
+ interface GigabitEthernet0/2
+  description Po-backup a BQ-EDGE
+  ip address 172.16.0.6 255.255.255.252
+  duplex auto
+  speed auto
++ crypto map VPN-MAP-BK
+ !
+ interface Vlan1
+  no ip address
+@@ -95,16 +124,28 @@
+ !
+ !
+ !
++access-list 130 permit ip 100.194.0.0 0.0.127.255 114.31.0.0 0.0.127.255
++!
+ banner motd # Acceso restringido. Solo personal autorizado #
+ !
  logging trap debugging
  logging 100.194.16.12
  !
@@ -36,7 +88,7 @@
  !
  line aux 0
  !
-@@ -112,7 +126,8 @@
+@@ -112,7 +153,8 @@
   exec-timeout 5 0
   password 7 0822455D0A16
   logging synchronous

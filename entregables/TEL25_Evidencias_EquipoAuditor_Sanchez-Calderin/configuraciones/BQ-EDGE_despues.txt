@@ -30,6 +30,29 @@ no ipv6 cef
 !
 !
 license udi pid CISCO2911/K9 sn FTX152438N2-
+license boot module c2900 technology-package securityk9
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 5
+!
+crypto isakmp key vpnBAQBOG2026 address 172.16.0.2
+crypto isakmp key vpnBAQBOG2026 address 172.16.0.6
+!
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+!
+crypto map VPN-MAP 10 ipsec-isakmp 
+ description VPN BAQ-BOG ULTIMO RECURSO (PRINCIPAL)
+ set peer 172.16.0.2
+ set transform-set VPN-SET 
+ match address 130
+crypto map VPN-MAP-BK 10 ipsec-isakmp 
+ description VPN BAQ-BOG ULTIMO RECURSO (RESPALDO)
+ set peer 172.16.0.6
+ set transform-set VPN-SET 
+ match address 130
+!
 !
 !
 !
@@ -67,12 +90,14 @@ interface GigabitEthernet0/1
  duplex auto
  speed auto
  ipv6 address 2001:DB8:FFFF:12::1/64
+ crypto map VPN-MAP
 !
 interface GigabitEthernet0/2
  description Po-backup a BOG-EDGE
  ip address 172.16.0.5 255.255.255.252
  duplex auto
  speed auto
+ crypto map VPN-MAP-BK
 !
 interface Vlan1
  no ip address
@@ -98,6 +123,8 @@ ipv6 route 2001:DB8:FFFF:2::/64 2001:DB8:FFFF:12::2
 !
 !
 !
+!
+access-list 130 permit ip 114.31.0.0 0.0.127.255 100.194.0.0 0.0.127.255
 !
 banner motd # Acceso restringido. Solo personal autorizado #
 !

@@ -62,7 +62,42 @@
   channel-group 1 mode active
  !
  interface FastEthernet0/12
-@@ -288,11 +298,21 @@
+@@ -269,9 +279,32 @@
+  mac-address 000b.be7d.5813
+  ip address 114.31.254.1 255.255.255.0
+ !
++router ospf 10
++ router-id 1.1.1.1
++ log-adjacency-changes
++ passive-interface Vlan10
++ passive-interface Vlan11
++ passive-interface Vlan12
++ passive-interface Vlan13
++ passive-interface Vlan14
++ passive-interface Vlan15
++ passive-interface Vlan16
++ passive-interface Vlan17
++ passive-interface Vlan18
++ passive-interface Vlan19
++ passive-interface Vlan20
++ passive-interface Vlan21
++ passive-interface Vlan22
++ passive-interface Vlan23
++ passive-interface Vlan24
++ passive-interface Vlan25
++ passive-interface Vlan26
++ passive-interface Vlan27
++ network 114.31.0.0 0.0.127.255 area 0
++ network 114.31.254.0 0.0.0.255 area 0
++ network 10.10.10.0 0.0.0.3 area 0
++!
+ ip classless
+-ip route 100.194.0.0 255.255.128.0 10.10.10.2 
+-ip route 100.194.0.0 255.255.0.0 114.31.254.2 10
+ !
+ ip flow-export version 9
+ !
+@@ -288,11 +321,21 @@
  logging trap debugging
  logging 114.31.64.13
  !
@@ -85,7 +120,7 @@
  !
  line aux 0
  !
-@@ -300,12 +320,14 @@
+@@ -300,12 +343,14 @@
   exec-timeout 5 0
   password 7 0822455D0A16
   logging synchronous

@@ -285,10 +285,32 @@ interface Vlan99
  mac-address 00d0.9723.4613
  ip address 114.31.254.3 255.255.255.0
 !
+router ospf 10
+ router-id 3.3.3.3
+ log-adjacency-changes
+ passive-interface Vlan10
+ passive-interface Vlan11
+ passive-interface Vlan12
+ passive-interface Vlan13
+ passive-interface Vlan14
+ passive-interface Vlan15
+ passive-interface Vlan16
+ passive-interface Vlan17
+ passive-interface Vlan18
+ passive-interface Vlan19
+ passive-interface Vlan20
+ passive-interface Vlan21
+ passive-interface Vlan22
+ passive-interface Vlan23
+ passive-interface Vlan24
+ passive-interface Vlan25
+ passive-interface Vlan26
+ passive-interface Vlan27
+ network 114.31.0.0 0.0.127.255 area 0
+ network 114.31.254.0 0.0.0.255 area 0
+ network 10.30.30.0 0.0.0.3 area 0
+!
 ip classless
-ip route 100.194.0.0 255.255.128.0 10.30.30.2 
-ip route 100.194.0.0 255.255.0.0 114.31.254.1 10
-ip route 100.194.0.0 255.255.0.0 114.31.254.2 10
 !
 ip flow-export version 9
 !
