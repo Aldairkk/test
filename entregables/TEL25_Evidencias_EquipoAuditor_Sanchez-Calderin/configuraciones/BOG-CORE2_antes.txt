@@ -1,0 +1,460 @@
+!
+version 12.2
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BOG-CORE2
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+ip dhcp excluded-address 100.194.8.1 100.194.8.10
+ip dhcp excluded-address 100.194.0.1 100.194.0.10
+ip dhcp excluded-address 100.194.16.1 100.194.16.10
+ip dhcp excluded-address 100.194.40.1 100.194.40.10
+ip dhcp excluded-address 100.194.44.1 100.194.44.10
+ip dhcp excluded-address 100.194.32.1 100.194.32.10
+ip dhcp excluded-address 100.194.48.1 100.194.48.10
+ip dhcp excluded-address 100.194.58.1 100.194.58.10
+ip dhcp excluded-address 100.194.56.1 100.194.56.10
+ip dhcp excluded-address 100.194.76.1 100.194.76.10
+ip dhcp excluded-address 100.194.64.1 100.194.64.10
+ip dhcp excluded-address 100.194.72.1 100.194.72.10
+ip dhcp excluded-address 100.194.80.1 100.194.80.10
+ip dhcp excluded-address 100.194.86.1 100.194.86.10
+ip dhcp excluded-address 100.194.84.1 100.194.84.10
+ip dhcp excluded-address 100.194.96.1 100.194.96.10
+ip dhcp excluded-address 100.194.88.1 100.194.88.10
+ip dhcp excluded-address 100.194.100.1 100.194.100.10
+ip dhcp excluded-address 100.194.16.12
+ip dhcp excluded-address 100.194.48.33
+ip dhcp excluded-address 100.194.56.15
+ip dhcp excluded-address 100.194.84.15
+!
+ip dhcp pool POOL_VLAN100
+ network 100.194.8.0 255.255.248.0
+ default-router 100.194.8.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN110
+ network 100.194.0.0 255.255.248.0
+ default-router 100.194.0.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN120
+ network 100.194.16.0 255.255.252.0
+ default-router 100.194.16.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN130
+ network 100.194.40.0 255.255.252.0
+ default-router 100.194.40.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN140
+ network 100.194.44.0 255.255.254.0
+ default-router 100.194.44.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN150
+ network 100.194.32.0 255.255.248.0
+ default-router 100.194.32.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN160
+ network 100.194.48.0 255.255.248.0
+ default-router 100.194.48.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN170
+ network 100.194.58.0 255.255.254.0
+ default-router 100.194.58.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN180
+ network 100.194.56.0 255.255.254.0
+ default-router 100.194.56.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN190
+ network 100.194.76.0 255.255.252.0
+ default-router 100.194.76.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN200
+ network 100.194.64.0 255.255.248.0
+ default-router 100.194.64.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN210
+ network 100.194.72.0 255.255.252.0
+ default-router 100.194.72.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN220
+ network 100.194.80.0 255.255.252.0
+ default-router 100.194.80.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN230
+ network 100.194.86.0 255.255.255.0
+ default-router 100.194.86.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN240
+ network 100.194.84.0 255.255.254.0
+ default-router 100.194.84.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN250
+ network 100.194.96.0 255.255.252.0
+ default-router 100.194.96.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN260
+ network 100.194.88.0 255.255.248.0
+ default-router 100.194.88.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN270
+ network 100.194.100.0 255.255.252.0
+ default-router 100.194.100.1
+ dns-server 8.8.8.8
+!
+!
+ip routing
+!
+ipv6 unicast-routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip host SYSLOG-BOG 100.194.16.12 
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 160-210 priority 24576
+spanning-tree vlan 100-150,220-270 priority 28672
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel20
+ no switchport
+ ip address 10.20.20.2 255.255.255.252
+!
+interface FastEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/8
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/11
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+ no switchport
+ ip address 10.0.2.1 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:2::1/64
+!
+interface GigabitEthernet0/1
+ no switchport
+ no ip address
+ channel-group 20 mode on
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ no ip address
+ channel-group 20 mode on
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ mac-address 00d0.ffb6.9501
+ ip address 100.194.254.2 255.255.255.0
+!
+interface Vlan100
+ mac-address 00d0.ffb6.9502
+ ip address 100.194.8.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:100::1/64
+ standby version 2
+ standby 100 ip 100.194.8.1
+ standby 100 preempt
+!
+interface Vlan110
+ mac-address 00d0.ffb6.9503
+ ip address 100.194.0.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:110::1/64
+ standby version 2
+ standby 110 ip 100.194.0.1
+ standby 110 preempt
+!
+interface Vlan120
+ mac-address 00d0.ffb6.9504
+ ip address 100.194.16.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:120::1/64
+ ipv6 nd other-config-flag
+ ipv6 nd managed-config-flag
+ standby version 2
+ standby 120 ip 100.194.16.1
+ standby 120 preempt
+!
+interface Vlan130
+ mac-address 00d0.ffb6.9505
+ ip address 100.194.40.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:130::1/64
+ standby version 2
+ standby 130 ip 100.194.40.1
+ standby 130 preempt
+!
+interface Vlan140
+ mac-address 00d0.ffb6.9506
+ ip address 100.194.44.3 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:140::1/64
+ standby version 2
+ standby 140 ip 100.194.44.1
+ standby 140 preempt
+!
+interface Vlan150
+ mac-address 00d0.ffb6.9507
+ ip address 100.194.32.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:150::1/64
+ standby version 2
+ standby 150 ip 100.194.32.1
+ standby 150 preempt
+!
+interface Vlan160
+ mac-address 00d0.ffb6.9508
+ ip address 100.194.48.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:160::1/64
+ standby version 2
+ standby 160 ip 100.194.48.1
+ standby 160 priority 110
+ standby 160 preempt
+!
+interface Vlan170
+ mac-address 00d0.ffb6.9509
+ ip address 100.194.58.3 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:170::1/64
+ standby version 2
+ standby 170 ip 100.194.58.1
+ standby 170 priority 110
+ standby 170 preempt
+!
+interface Vlan180
+ mac-address 00d0.ffb6.950a
+ ip address 100.194.56.3 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:180::1/64
+ standby version 2
+ standby 180 ip 100.194.56.1
+ standby 180 priority 110
+ standby 180 preempt
+!
+interface Vlan190
+ mac-address 00d0.ffb6.950b
+ ip address 100.194.76.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:190::1/64
+ standby version 2
+ standby 190 ip 100.194.76.1
+ standby 190 priority 110
+ standby 190 preempt
+!
+interface Vlan200
+ mac-address 00d0.ffb6.950c
+ ip address 100.194.64.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:200::1/64
+ standby version 2
+ standby 200 ip 100.194.64.1
+ standby 200 priority 110
+ standby 200 preempt
+!
+interface Vlan210
+ mac-address 00d0.ffb6.950d
+ ip address 100.194.72.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:210::1/64
+ standby version 2
+ standby 210 ip 100.194.72.1
+ standby 210 priority 110
+ standby 210 preempt
+!
+interface Vlan220
+ mac-address 00d0.ffb6.950e
+ ip address 100.194.80.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:220::1/64
+ standby version 2
+ standby 220 ip 100.194.80.1
+ standby 220 preempt
+!
+interface Vlan230
+ mac-address 00d0.ffb6.950f
+ ip address 100.194.86.3 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:230::1/64
+ standby version 2
+ standby 230 ip 100.194.86.1
+ standby 230 preempt
+!
+interface Vlan240
+ mac-address 00d0.ffb6.9510
+ ip address 100.194.84.3 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:240::1/64
+ standby version 2
+ standby 240 ip 100.194.84.1
+ standby 240 preempt
+!
+interface Vlan250
+ mac-address 00d0.ffb6.9511
+ ip address 100.194.96.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:250::1/64
+ standby version 2
+ standby 250 ip 100.194.96.1
+ standby 250 preempt
+!
+interface Vlan260
+ mac-address 00d0.ffb6.9512
+ ip address 100.194.88.3 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:260::1/64
+ standby version 2
+ standby 260 ip 100.194.88.1
+ standby 260 preempt
+!
+interface Vlan270
+ mac-address 00d0.ffb6.9513
+ ip address 100.194.100.3 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:100:270::1/64
+ standby version 2
+ standby 270 ip 100.194.100.1
+ standby 270 preempt
+!
+ip classless
+ip route 114.31.0.0 255.255.0.0 100.194.254.1 10
+ip route 114.31.0.0 255.255.0.0 10.20.20.1 
+ip route 114.31.0.0 255.255.128.0 10.0.2.2 
+!
+ip flow-export version 9
+!
+ipv6 route ::/0 2001:DB8:FFFF:2::2
+!
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+!
+!
+!
+!
+logging trap debugging
+logging 100.194.16.12
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+line vty 5 15
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+!
+!
+!
+end

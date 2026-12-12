@@ -1,0 +1,15 @@
+Capturas esperadas para RA7 (nombre de archivo = ID de la prueba o ticket):
+  T-01.png
+  T-02.png
+  T-03.png
+  T-04.png
+  T-05.png
+  T-06.png
+  T-07.png
+  P-08.png
+  P-09.png
+  P-10.png
+  P-11.png
+  P-12.png
+  P-13.png
+  P-14.png

@@ -1,0 +1,335 @@
+!
+version 12.2(37)SE1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BAQ-CORE1
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip ssh version 2
+ip domain-name adminssh.local
+ip host SYSLOG-BAQ 114.31.64.13 
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10-15 priority 4096
+spanning-tree vlan 16-27 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel3
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel10
+ no switchport
+ ip address 10.10.10.1 255.255.255.252
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 3 mode active
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 3 mode active
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+ switchport trunk native vlan 999
+ shutdown
+!
+interface FastEthernet0/10
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+!
+interface FastEthernet0/11
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ no switchport
+ no ip address
+ channel-group 10 mode on
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ no ip address
+ channel-group 10 mode on
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 000b.be7d.5801
+ ip address 114.31.80.2 255.255.254.0
+ ip helper-address 114.31.64.4
+ standby 10 ip 114.31.80.1
+ standby 10 priority 110
+ standby 10 preempt
+!
+interface Vlan11
+ mac-address 000b.be7d.5802
+ ip address 114.31.60.2 255.255.252.0
+ ip helper-address 114.31.64.4
+ standby 11 ip 114.31.60.1
+ standby 11 priority 110
+ standby 11 preempt
+!
+interface Vlan12
+ mac-address 000b.be7d.5803
+ ip address 114.31.64.2 255.255.252.0
+ ip helper-address 114.31.64.4
+ standby 12 ip 114.31.64.1
+ standby 12 priority 110
+ standby 12 preempt
+!
+interface Vlan13
+ mac-address 000b.be7d.5804
+ ip address 114.31.0.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 13 ip 114.31.0.1
+ standby 13 priority 110
+ standby 13 preempt
+!
+interface Vlan14
+ mac-address 000b.be7d.5805
+ ip address 114.31.48.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 14 ip 114.31.48.1
+ standby 14 priority 110
+ standby 14 preempt
+!
+interface Vlan15
+ mac-address 000b.be7d.5806
+ ip address 114.31.82.2 255.255.255.0
+ ip helper-address 114.31.64.4
+ standby 15 ip 114.31.82.1
+ standby 15 priority 110
+ standby 15 preempt
+!
+interface Vlan16
+ mac-address 000b.be7d.5807
+ ip address 114.31.84.2 255.255.255.0
+ ip helper-address 114.31.64.4
+ standby 16 ip 114.31.84.1
+ standby 16 preempt
+!
+interface Vlan17
+ mac-address 000b.be7d.5808
+ ip address 114.31.24.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 17 ip 114.31.24.1
+ standby 17 preempt
+!
+interface Vlan18
+ mac-address 000b.be7d.5809
+ ip address 114.31.76.2 255.255.254.0
+ ip helper-address 114.31.64.4
+ standby 18 ip 114.31.76.1
+ standby 18 preempt
+!
+interface Vlan19
+ mac-address 000b.be7d.580a
+ ip address 114.31.8.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 19 ip 114.31.8.1
+ standby 19 preempt
+!
+interface Vlan20
+ mac-address 000b.be7d.580b
+ ip address 114.31.78.2 255.255.254.0
+ ip helper-address 114.31.64.4
+ standby 20 ip 114.31.78.1
+ standby 20 preempt
+!
+interface Vlan21
+ mac-address 000b.be7d.580c
+ ip address 114.31.68.2 255.255.252.0
+ ip helper-address 114.31.64.4
+ standby 21 ip 114.31.68.1
+ standby 21 preempt
+!
+interface Vlan22
+ mac-address 000b.be7d.580d
+ ip address 114.31.83.2 255.255.255.0
+ ip helper-address 114.31.64.4
+ standby 22 ip 114.31.83.1
+!
+interface Vlan23
+ mac-address 000b.be7d.580e
+ ip address 114.31.72.2 255.255.252.0
+ ip helper-address 114.31.64.4
+ standby 23 ip 114.31.72.1
+!
+interface Vlan24
+ mac-address 000b.be7d.580f
+ ip address 114.31.56.2 255.255.252.0
+ ip helper-address 114.31.64.4
+ standby 24 ip 114.31.56.1
+!
+interface Vlan25
+ mac-address 000b.be7d.5810
+ ip address 114.31.16.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 25 ip 114.31.16.1
+!
+interface Vlan26
+ mac-address 000b.be7d.5811
+ ip address 114.31.40.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 26 ip 114.31.40.1
+!
+interface Vlan27
+ mac-address 000b.be7d.5812
+ ip address 114.31.32.2 255.255.248.0
+ ip helper-address 114.31.64.4
+ standby 27 ip 114.31.32.1
+!
+interface Vlan99
+ mac-address 000b.be7d.5813
+ ip address 114.31.254.1 255.255.255.0
+!
+ip classless
+ip route 100.194.0.0 255.255.128.0 10.10.10.2 
+ip route 100.194.0.0 255.255.0.0 114.31.254.2 10
+!
+ip flow-export version 9
+!
+!
+!
+no cdp run
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+!
+!
+!
+!
+logging trap debugging
+logging 114.31.64.13
+!
+privilege exec level 5 show
+privilege exec level 5 show interfaces
+privilege exec level 5 show ip
+privilege exec level 5 show ip interface
+privilege exec level 5 show ip interface brief
+privilege exec level 5 show ip route
+privilege exec level 5 show running-config
+privilege exec level 5 show startup-config
+privilege exec level 5 show vlan
+privilege exec level 5 show vlan brief
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+!
+!
+end

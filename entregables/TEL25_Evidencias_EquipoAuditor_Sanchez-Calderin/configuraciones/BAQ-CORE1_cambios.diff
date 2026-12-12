@@ -1,0 +1,104 @@
+--- BAQ-CORE1 antes
++++ BAQ-CORE1 despues
+@@ -9,6 +9,8 @@
+ !
+ no profinet
+ enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+ !
+ !
+ !
+@@ -29,6 +31,8 @@
+ !
+ !
+ no ip domain-lookup
++ip ssh version 2
++ip domain-name adminssh.local
+ ip host SYSLOG-BAQ 114.31.64.13 
+ !
+ !
+@@ -45,11 +49,13 @@
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel3
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel10
+  no switchport
+@@ -59,12 +65,14 @@
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 3 mode active
+ !
+ interface FastEthernet0/2
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 3 mode active
+ !
+ interface FastEthernet0/3
+@@ -87,12 +95,14 @@
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/11
+  switchport trunk native vlan 999
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/12
+@@ -288,11 +298,21 @@
+ logging trap debugging
+ logging 114.31.64.13
+ !
++privilege exec level 5 show
++privilege exec level 5 show interfaces
++privilege exec level 5 show ip
++privilege exec level 5 show ip interface
++privilege exec level 5 show ip interface brief
++privilege exec level 5 show ip route
++privilege exec level 5 show running-config
++privilege exec level 5 show startup-config
++privilege exec level 5 show vlan
++privilege exec level 5 show vlan brief
+ line con 0
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
+ !
+ line aux 0
+ !
+@@ -300,12 +320,14 @@
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ line vty 5 15
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ !
+ !
+ !

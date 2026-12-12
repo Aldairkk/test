@@ -1,0 +1,2 @@
+Capturas esperadas para RA5 (nombre de archivo = ID de la prueba o ticket):
+  P-07.png

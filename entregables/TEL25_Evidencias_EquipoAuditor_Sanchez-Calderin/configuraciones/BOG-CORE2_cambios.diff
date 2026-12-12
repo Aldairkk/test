@@ -1,0 +1,120 @@
+--- BOG-CORE2 antes
++++ BOG-CORE2 despues
+@@ -9,6 +9,8 @@
+ !
+ no profinet
+ enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+ !
+ !
+ ip dhcp excluded-address 100.194.8.1 100.194.8.10
+@@ -125,6 +127,8 @@
+ !
+ !
+ no ip domain-lookup
++ip ssh version 2
++ip domain-name adminssh.local
+ ip host SYSLOG-BOG 100.194.16.12 
+ !
+ !
+@@ -140,14 +144,17 @@
+ interface Port-channel1
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel2
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel3
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel20
+  no switchport
+@@ -156,11 +163,13 @@
+ interface FastEthernet0/1
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 3 mode active
+ !
+ interface FastEthernet0/2
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 3 mode active
+ !
+ interface FastEthernet0/3
+@@ -174,11 +183,13 @@
+ interface FastEthernet0/7
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/8
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/9
+@@ -186,11 +197,13 @@
+ interface FastEthernet0/10
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 2 mode active
+ !
+ interface FastEthernet0/11
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 2 mode active
+ !
+ interface FastEthernet0/12
+@@ -435,11 +448,21 @@
+ logging trap debugging
+ logging 100.194.16.12
+ !
++privilege exec level 5 show
++privilege exec level 5 show interfaces
++privilege exec level 5 show ip
++privilege exec level 5 show ip interface
++privilege exec level 5 show ip interface brief
++privilege exec level 5 show ip route
++privilege exec level 5 show running-config
++privilege exec level 5 show startup-config
++privilege exec level 5 show vlan
++privilege exec level 5 show vlan brief
+ line con 0
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
+ !
+ line aux 0
+ !
+@@ -447,12 +470,14 @@
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ line vty 5 15
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ !
+ !
+ !

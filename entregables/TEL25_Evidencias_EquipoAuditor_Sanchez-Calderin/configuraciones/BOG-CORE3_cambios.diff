@@ -1,0 +1,101 @@
+--- BOG-CORE3 antes
++++ BOG-CORE3 despues
+@@ -9,6 +9,8 @@
+ !
+ no profinet
+ enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+ !
+ !
+ !
+@@ -29,6 +31,8 @@
+ !
+ !
+ no ip domain-lookup
++ip ssh version 2
++ip domain-name adminssh.local
+ ip host SYSLOG-BOG 100.194.16.12 
+ !
+ !
+@@ -44,10 +48,12 @@
+ interface Port-channel1
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel2
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+ !
+ interface Port-channel30
+  no switchport
+@@ -56,11 +62,13 @@
+ interface FastEthernet0/1
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/2
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 1 mode active
+ !
+ interface FastEthernet0/3
+@@ -80,11 +88,13 @@
+ interface FastEthernet0/10
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 2 mode active
+ !
+ interface FastEthernet0/11
+  switchport trunk encapsulation dot1q
+  switchport mode trunk
++ switchport nonegotiate
+  channel-group 2 mode active
+ !
+ interface FastEthernet0/12
+@@ -314,11 +324,21 @@
+ logging trap debugging
+ logging 100.194.16.12
+ !
++privilege exec level 5 show
++privilege exec level 5 show interfaces
++privilege exec level 5 show ip
++privilege exec level 5 show ip interface
++privilege exec level 5 show ip interface brief
++privilege exec level 5 show ip route
++privilege exec level 5 show running-config
++privilege exec level 5 show startup-config
++privilege exec level 5 show vlan
++privilege exec level 5 show vlan brief
+ line con 0
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
+ !
+ line aux 0
+ !
+@@ -326,12 +346,14 @@
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ line vty 5 15
+  exec-timeout 5 0
+  password 7 0822455D0A16
+  logging synchronous
+- login
++ login local
++ transport input ssh
+ !
+ !
+ !

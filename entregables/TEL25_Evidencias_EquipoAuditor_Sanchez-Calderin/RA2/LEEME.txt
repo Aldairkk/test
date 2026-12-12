@@ -1,0 +1,8 @@
+Capturas esperadas para RA2 (nombre de archivo = ID de la prueba o ticket):
+  T-08.png
+  T-09.png
+  T-10.png
+  P-03.png
+  P-04.png
+  P-05.png
+  P-06.png

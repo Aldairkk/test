@@ -1,0 +1,133 @@
+!
+version 15.1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BOG-EDGE
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+ip ssh version 2
+ip domain-name adminssh.local
+ip host SYSLOG-BOG 100.194.16.12 
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524A6M9-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.255.2.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Hacia BOG-CORE2
+ ip address 10.0.2.2 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:2::2/64
+!
+interface GigabitEthernet0/1
+ description Po-main a BQ-EDGE
+ ip address 172.16.0.2 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:12::2/64
+!
+interface GigabitEthernet0/2
+ description Po-backup a BQ-EDGE
+ ip address 172.16.0.6 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router bgp 65220
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 172.16.0.1 remote-as 65110
+ neighbor 172.16.0.5 remote-as 65110
+ network 100.194.0.0 mask 255.255.128.0
+!
+ip classless
+ip route 100.194.0.0 255.255.128.0 10.0.2.1 
+!
+ip flow-export version 9
+!
+ipv6 route 2001:DB8:100::/48 2001:DB8:FFFF:2::1
+ipv6 route 2001:DB8:114::/48 2001:DB8:FFFF:12::1
+ipv6 route 2001:DB8:FFFF:1::/64 2001:DB8:FFFF:12::1
+!
+!
+!
+!
+!
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+logging trap debugging
+logging 100.194.16.12
+!
+privilege exec level 5 show
+privilege exec level 5 show interfaces
+privilege exec level 5 show ip
+privilege exec level 5 show ip interface
+privilege exec level 5 show ip interface brief
+privilege exec level 5 show ip route
+privilege exec level 5 show running-config
+privilege exec level 5 show startup-config
+privilege exec level 5 show vlan
+privilege exec level 5 show vlan brief
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+end

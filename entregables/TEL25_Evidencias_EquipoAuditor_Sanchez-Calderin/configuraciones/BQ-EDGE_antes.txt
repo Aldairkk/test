@@ -1,0 +1,118 @@
+!
+version 15.1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BQ-EDGE
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+no ip domain-lookup
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX152438N2-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip host SYSLOG-BAQ 114.31.64.13 
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.255.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description Hacia BAQ-CORE2
+ ip address 10.0.1.2 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:1::2/64
+!
+interface GigabitEthernet0/1
+ description Po-main a BOG-EDGE
+ ip address 172.16.0.1 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:12::1/64
+!
+interface GigabitEthernet0/2
+ description Po-backup a BOG-EDGE
+ ip address 172.16.0.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router bgp 65110
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 172.16.0.2 remote-as 65220
+ neighbor 172.16.0.6 remote-as 65220
+ network 114.31.0.0 mask 255.255.128.0
+!
+ip classless
+ip route 114.31.0.0 255.255.128.0 10.0.1.1 
+!
+ip flow-export version 9
+!
+ipv6 route 2001:DB8:114::/48 2001:DB8:FFFF:1::1
+ipv6 route 2001:DB8:100::/48 2001:DB8:FFFF:12::2
+ipv6 route 2001:DB8:FFFF:2::/64 2001:DB8:FFFF:12::2
+!
+!
+!
+!
+!
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+logging trap debugging
+logging 114.31.64.13
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+!
+end

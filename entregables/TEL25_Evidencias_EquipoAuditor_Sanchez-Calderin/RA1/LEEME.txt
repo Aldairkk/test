@@ -1,0 +1,3 @@
+Capturas esperadas para RA1 (nombre de archivo = ID de la prueba o ticket):
+  P-01.png
+  P-02.png

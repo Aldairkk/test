@@ -1,0 +1,339 @@
+!
+version 12.2(37)SE1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BOG-CORE3
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip host SYSLOG-BOG 100.194.16.12 
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 220-270 priority 24576
+spanning-tree vlan 100-210 priority 28672
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel30
+ no switchport
+ ip address 10.30.30.2 255.255.255.252
+!
+interface FastEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/11
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ no switchport
+ no ip address
+ channel-group 30 mode on
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ no ip address
+ channel-group 30 mode on
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ mac-address 0001.637b.e001
+ ip address 100.194.254.3 255.255.255.0
+!
+interface Vlan100
+ mac-address 0001.637b.e002
+ ip address 100.194.8.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 100 ip 100.194.8.1
+ standby 100 priority 90
+ standby 100 preempt
+!
+interface Vlan110
+ mac-address 0001.637b.e003
+ ip address 100.194.0.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 110 ip 100.194.0.1
+ standby 110 priority 90
+ standby 110 preempt
+!
+interface Vlan120
+ mac-address 0001.637b.e004
+ ip address 100.194.16.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 120 ip 100.194.16.1
+ standby 120 priority 90
+ standby 120 preempt
+!
+interface Vlan130
+ mac-address 0001.637b.e005
+ ip address 100.194.40.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 130 ip 100.194.40.1
+ standby 130 priority 90
+ standby 130 preempt
+!
+interface Vlan140
+ mac-address 0001.637b.e006
+ ip address 100.194.44.4 255.255.254.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 140 ip 100.194.44.1
+ standby 140 priority 90
+ standby 140 preempt
+!
+interface Vlan150
+ mac-address 0001.637b.e007
+ ip address 100.194.32.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 150 ip 100.194.32.1
+ standby 150 priority 90
+ standby 150 preempt
+!
+interface Vlan160
+ mac-address 0001.637b.e008
+ ip address 100.194.48.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 160 ip 100.194.48.1
+ standby 160 priority 90
+ standby 160 preempt
+!
+interface Vlan170
+ mac-address 0001.637b.e009
+ ip address 100.194.58.4 255.255.254.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 170 ip 100.194.58.1
+ standby 170 priority 90
+ standby 170 preempt
+!
+interface Vlan180
+ mac-address 0001.637b.e00a
+ ip address 100.194.56.4 255.255.254.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 180 ip 100.194.56.1
+ standby 180 priority 90
+ standby 180 preempt
+!
+interface Vlan190
+ mac-address 0001.637b.e00b
+ ip address 100.194.76.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 190 ip 100.194.76.1
+ standby 190 priority 90
+ standby 190 preempt
+!
+interface Vlan200
+ mac-address 0001.637b.e00c
+ ip address 100.194.64.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 200 ip 100.194.64.1
+ standby 200 priority 90
+ standby 200 preempt
+!
+interface Vlan210
+ mac-address 0001.637b.e00d
+ ip address 100.194.72.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 210 ip 100.194.72.1
+ standby 210 priority 90
+ standby 210 preempt
+!
+interface Vlan220
+ mac-address 0001.637b.e00e
+ ip address 100.194.80.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 220 ip 100.194.80.1
+ standby 220 priority 110
+ standby 220 preempt
+!
+interface Vlan230
+ mac-address 0001.637b.e00f
+ ip address 100.194.86.4 255.255.255.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 230 ip 100.194.86.1
+ standby 230 priority 110
+ standby 230 preempt
+!
+interface Vlan240
+ mac-address 0001.637b.e010
+ ip address 100.194.84.4 255.255.254.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 240 ip 100.194.84.1
+ standby 240 priority 110
+ standby 240 preempt
+!
+interface Vlan250
+ mac-address 0001.637b.e011
+ ip address 100.194.96.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 250 ip 100.194.96.1
+ standby 250 priority 110
+ standby 250 preempt
+!
+interface Vlan260
+ mac-address 0001.637b.e012
+ ip address 100.194.88.4 255.255.248.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 260 ip 100.194.88.1
+ standby 260 priority 110
+ standby 260 preempt
+!
+interface Vlan270
+ mac-address 0001.637b.e013
+ ip address 100.194.100.4 255.255.252.0
+ ip helper-address 100.194.16.3
+ standby version 2
+ standby 270 ip 100.194.100.1
+ standby 270 priority 110
+ standby 270 preempt
+!
+ip classless
+ip route 114.31.0.0 255.255.0.0 10.30.30.1 
+ip route 114.31.0.0 255.255.0.0 100.194.254.1 10
+!
+ip flow-export version 9
+!
+!
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+!
+!
+!
+!
+logging trap debugging
+logging 100.194.16.12
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+line vty 5 15
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+!
+!
+!
+end

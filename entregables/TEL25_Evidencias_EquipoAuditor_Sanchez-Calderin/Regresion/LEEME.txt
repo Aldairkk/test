@@ -1,0 +1,4 @@
+Capturas esperadas para Regresion (nombre de archivo = ID de la prueba o ticket):
+  P-15.png
+  P-16.png
+  P-17.png

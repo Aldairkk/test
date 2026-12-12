@@ -1,0 +1,449 @@
+!
+version 12.2
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname BAQ-CORE2
+!
+!
+no profinet
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+ip dhcp excluded-address 114.31.80.1 114.31.80.10
+ip dhcp excluded-address 114.31.84.1 114.31.84.20
+ip dhcp excluded-address 114.31.24.1 114.31.24.10
+ip dhcp excluded-address 114.31.76.1 114.31.76.10
+ip dhcp excluded-address 114.31.8.1 114.31.8.10
+ip dhcp excluded-address 114.31.78.1 114.31.78.10
+ip dhcp excluded-address 114.31.68.1 114.31.68.10
+ip dhcp excluded-address 114.31.60.1 114.31.60.10
+ip dhcp excluded-address 114.31.64.1 114.31.64.10
+ip dhcp excluded-address 114.31.0.1 114.31.0.10
+ip dhcp excluded-address 114.31.48.1 114.31.48.10
+ip dhcp excluded-address 114.31.82.1 114.31.82.10
+ip dhcp excluded-address 114.31.83.1 114.31.83.10
+ip dhcp excluded-address 114.31.72.1 114.31.72.10
+ip dhcp excluded-address 114.31.56.1 114.31.56.10
+ip dhcp excluded-address 114.31.16.1 114.31.16.10
+ip dhcp excluded-address 114.31.40.1 114.31.40.10
+ip dhcp excluded-address 114.31.32.1 114.31.32.10
+ip dhcp excluded-address 114.31.64.13
+ip dhcp excluded-address 114.31.84.33
+ip dhcp excluded-address 114.31.78.15
+ip dhcp excluded-address 114.31.83.15
+!
+ip dhcp pool POOL_VLAN16
+ network 114.31.84.0 255.255.255.0
+ default-router 114.31.84.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN17
+ network 114.31.24.0 255.255.248.0
+ default-router 114.31.24.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN18
+ network 114.31.76.0 255.255.254.0
+ default-router 114.31.76.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN19
+ network 114.31.8.0 255.255.248.0
+ default-router 114.31.8.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN20
+ network 114.31.78.0 255.255.254.0
+ default-router 114.31.78.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN21
+ network 114.31.68.0 255.255.252.0
+ default-router 114.31.68.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN10
+ network 114.31.80.0 255.255.254.0
+ default-router 114.31.80.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN11
+ network 114.31.60.0 255.255.252.0
+ default-router 114.31.60.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN12
+ network 114.31.64.0 255.255.252.0
+ default-router 114.31.64.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN13
+ network 114.31.0.0 255.255.248.0
+ default-router 114.31.0.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN14
+ network 114.31.48.0 255.255.248.0
+ default-router 114.31.48.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN15
+ network 114.31.82.0 255.255.255.0
+ default-router 114.31.82.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN22
+ network 114.31.83.0 255.255.255.0
+ default-router 114.31.83.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN23
+ network 114.31.72.0 255.255.252.0
+ default-router 114.31.72.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN24
+ network 114.31.56.0 255.255.252.0
+ default-router 114.31.56.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN25
+ network 114.31.16.0 255.255.248.0
+ default-router 114.31.16.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN26
+ network 114.31.40.0 255.255.248.0
+ default-router 114.31.40.1
+ dns-server 8.8.8.8
+ip dhcp pool POOL_VLAN27
+ network 114.31.32.0 255.255.248.0
+ default-router 114.31.32.1
+ dns-server 8.8.8.8
+!
+!
+ip routing
+!
+ipv6 unicast-routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip host SYSLOG-BAQ 114.31.64.13 
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 16-21 priority 4096
+spanning-tree vlan 10-15,22-27 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel3
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Port-channel20
+ no switchport
+ ip address 10.20.20.1 255.255.255.252
+!
+interface FastEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 3 mode active
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ shutdown
+!
+interface FastEthernet0/10
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/11
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ shutdown
+!
+interface FastEthernet0/16
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/17
+ switchport trunk native vlan 999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+ no switchport
+ ip address 10.0.1.1 255.255.255.252
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:FFFF:1::1/64
+!
+interface GigabitEthernet0/1
+ no switchport
+ no ip address
+ channel-group 20 mode on
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ no ip address
+ channel-group 20 mode on
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0009.7c21.c001
+ ip address 114.31.80.4 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:10::1/64
+ standby 10 ip 114.31.80.1
+!
+interface Vlan11
+ mac-address 0009.7c21.c002
+ ip address 114.31.60.4 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:11::1/64
+ standby 11 ip 114.31.60.1
+!
+interface Vlan12
+ mac-address 0009.7c21.c003
+ ip address 114.31.64.4 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:12::1/64
+ ipv6 nd other-config-flag
+ ipv6 nd managed-config-flag
+ standby 12 ip 114.31.64.1
+!
+interface Vlan13
+ mac-address 0009.7c21.c004
+ ip address 114.31.0.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:13::1/64
+ standby 13 ip 114.31.0.1
+!
+interface Vlan14
+ mac-address 0009.7c21.c005
+ ip address 114.31.48.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:14::1/64
+ standby 14 ip 114.31.48.1
+!
+interface Vlan15
+ mac-address 0009.7c21.c006
+ ip address 114.31.82.4 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:15::1/64
+ standby 15 ip 114.31.82.1
+!
+interface Vlan16
+ mac-address 0009.7c21.c007
+ ip address 114.31.84.4 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:16::1/64
+ standby 16 ip 114.31.84.1
+ standby 16 priority 110
+ standby 16 preempt
+!
+interface Vlan17
+ mac-address 0009.7c21.c008
+ ip address 114.31.24.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:17::1/64
+ standby 17 ip 114.31.24.1
+ standby 17 priority 110
+ standby 17 preempt
+!
+interface Vlan18
+ mac-address 0009.7c21.c009
+ ip address 114.31.76.4 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:18::1/64
+ standby 18 ip 114.31.76.1
+ standby 18 priority 110
+ standby 18 preempt
+!
+interface Vlan19
+ mac-address 0009.7c21.c00a
+ ip address 114.31.8.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:19::1/64
+ standby 19 ip 114.31.8.1
+ standby 19 priority 110
+ standby 19 preempt
+!
+interface Vlan20
+ mac-address 0009.7c21.c00b
+ ip address 114.31.78.4 255.255.254.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:20::1/64
+ standby 20 ip 114.31.78.1
+ standby 20 priority 110
+ standby 20 preempt
+!
+interface Vlan21
+ mac-address 0009.7c21.c00c
+ ip address 114.31.68.4 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:21::1/64
+ standby 21 ip 114.31.68.1
+ standby 21 priority 110
+ standby 21 preempt
+!
+interface Vlan22
+ mac-address 0009.7c21.c00d
+ ip address 114.31.83.4 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:22::1/64
+ standby 22 ip 114.31.83.1
+!
+interface Vlan23
+ mac-address 0009.7c21.c00e
+ ip address 114.31.72.4 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:23::1/64
+ standby 23 ip 114.31.72.1
+!
+interface Vlan24
+ mac-address 0009.7c21.c00f
+ ip address 114.31.56.4 255.255.252.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:24::1/64
+ standby 24 ip 114.31.56.1
+!
+interface Vlan25
+ mac-address 0009.7c21.c010
+ ip address 114.31.16.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:25::1/64
+ standby 25 ip 114.31.16.1
+!
+interface Vlan26
+ mac-address 0009.7c21.c011
+ ip address 114.31.40.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:26::1/64
+ standby 26 ip 114.31.40.1
+!
+interface Vlan27
+ mac-address 0009.7c21.c012
+ ip address 114.31.32.4 255.255.248.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:114:27::1/64
+ standby 27 ip 114.31.32.1
+!
+interface Vlan99
+ mac-address 0009.7c21.c013
+ ip address 114.31.254.2 255.255.255.0
+!
+ip classless
+ip route 100.194.0.0 255.255.128.0 114.31.254.1 10
+ip route 100.194.0.0 255.255.128.0 10.0.1.2 
+ip route 100.194.0.0 255.255.128.0 10.20.20.2 200
+!
+ip flow-export version 9
+!
+ipv6 route ::/0 2001:DB8:FFFF:1::2
+!
+!
+no cdp run
+!
+banner motd # Acceso restringido. Solo personal autorizado #
+!
+!
+!
+!
+!
+logging trap debugging
+logging 114.31.64.13
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+line vty 5 15
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+!
+!
+!
+end
