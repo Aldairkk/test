@@ -1,5 +1,5 @@
 Original (preservado sin cambios): T-Shoot_Sanchez-Calderin_corregido.pkt
 SHA-256: 32f8d4665337d5ba3b4f9b8590eee806b1ba6716ac7c3868d8d8b0f471ec2917
 
-Archivo final: TEL25_Auditoria_EquipoAuditor_Sanchez-Calderin.pkt
-SHA-256: e0418bee67a13acca09391791ef7c7b236dae3008d1c5a42f9a65fadc4c2df9e
+Archivo corregido: TEL25_Auditoria_EquipoAuditor_Sanchez-Calderin.pkt
+SHA-256: 714615b5095a63a54b53b074aea2824833439e97b48a8ed15fd77daec51115d5

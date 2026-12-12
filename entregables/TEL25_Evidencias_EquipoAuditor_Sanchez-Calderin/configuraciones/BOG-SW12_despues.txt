@@ -93,7 +93,9 @@ interface FastEthernet0/15
  shutdown
 !
 interface FastEthernet0/16
- shutdown
+ switchport trunk native vlan 160
+ switchport mode trunk
+ switchport nonegotiate
 !
 interface FastEthernet0/17
  shutdown
