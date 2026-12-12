@@ -4,8 +4,8 @@
  !
  no profinet
  enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
-+username GABRIEL privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
-+username MOISES privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
++username OPERADOR privilege 5 secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
++username ADMIN privilege 15 secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
  !
  !
  ip dhcp excluded-address 114.31.80.1 114.31.80.10

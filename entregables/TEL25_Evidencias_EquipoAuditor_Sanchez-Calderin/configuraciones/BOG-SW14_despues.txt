@@ -7,8 +7,8 @@ service password-encryption
 hostname BOG-SW14
 !
 enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
-username GABRIEL secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
-username MOISES secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+username OPERADOR secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+username ADMIN secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
 !
 !
 !
